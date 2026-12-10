@@ -1,63 +1,72 @@
-# Arlee Labs — Unified Multi-Protocol AI API (`api.arleelabs.com`)
+# Arlee Labs
 
-**Arlee Labs** ([arleelabs.com](https://arleelabs.com)) provides unified programmatic access to **138 live models** across text, reasoning, multimodal, image, video, and speech — including **Claude 5.5**, **GPT 6.1 Sol**, **Gemini 3.8 Flash**, **Nano Banana 2 (`gemini-3.1-flash-image`)**, **Nano Banana 3 (`gemini-nano-banana-3`)**, **Lancelot Video (`lancelot-video`)**, and **ElevenLabs v4 (`eleven_v4`)** — through one API key (`ARLEE_API_KEY`) and one prepaid USD balance.
+**One flat-price AI subscription with hourly quotas for images, video, voice, and text — in Web Studio, an OpenAI-compatible HTTP API, and remote MCP.**
 
-Customers pay by card in USD. Arlee Labs is operated by **Arlee, LLC**, a Delaware limited liability company (`2810 N Church St, STE 91730, Wilmington, DE 19802, USA`).
-
----
-
-## Supported Wire Contracts
-
-| Protocol / Capability | Method & Endpoint | Auth Header / Base URL Rule |
-|---|---|---|
-| **Live Model Discovery** | `GET https://api.arleelabs.com/v1/models` | `Authorization: Bearer $ARLEE_API_KEY` (key-scoped availability) |
-| **OpenAI Chat Completions** | `POST https://api.arleelabs.com/v1/chat/completions` | `Authorization: Bearer $ARLEE_API_KEY` (`base_url="https://api.arleelabs.com/v1"`) |
-| **OpenAI Responses API** | `POST https://api.arleelabs.com/v1/responses` | `Authorization: Bearer $ARLEE_API_KEY` (`base_url="https://api.arleelabs.com/v1"`) |
-| **Anthropic Messages API** | `POST https://api.arleelabs.com/v1/messages` | `x-api-key: $ARLEE_API_KEY` (`ANTHROPIC_BASE_URL="https://api.arleelabs.com"`, omit `/v1`) |
-| **Google GenerateContent API** | `POST https://api.arleelabs.com/v1beta/models/{model}:generateContent` | `x-goog-api-key: $ARLEE_API_KEY` |
-| **Image Generation** | `POST https://api.arleelabs.com/v1/images/generations` | `Authorization: Bearer $ARLEE_API_KEY` |
-| **Video Generation** | `POST https://api.arleelabs.com/v1/videos/generations` | `Authorization: Bearer $ARLEE_API_KEY` (async job polling via `GET /v1/videos/generations/{id}`) |
-| **Text-to-Speech (TTS)** | `POST https://api.arleelabs.com/v1/audio/speech` | `Authorization: Bearer $ARLEE_API_KEY` |
-| **Account Balance** | `GET https://api.arleelabs.com/api/client/balance` | `Authorization: Bearer $ARLEE_API_KEY` |
+Arlee Labs (`https://arleelabs.com`) is operated by **Arlee, LLC** (Wilmington, DE, USA). One subscription covers every model listed on the pricing page across the Web Studio, HTTP API (`https://api.arleelabs.com`), and remote MCP server (`https://api.arleelabs.com/mcp`), all sharing the same limits.
 
 ---
 
-## Highlighted Live Models & Published USD Rates (138 Total)
+## Plans & Limits
 
-| Model | Exact Model ID | Modality | Published Arlee Labs Rate (USD) |
-|---|---|---|---|
-| **Claude 5.5 Sonnet** | `claude-sonnet-5-5` | Text & Coding | `$0.60` input / `$3.00` output per 1M tokens (`POST /v1/messages`) |
-| **Claude 5.5 Opus** | `claude-opus-5-5` | Text & Architecture | `$1.20` input / `$6.00` output per 1M tokens (`POST /v1/messages`) |
-| **GPT 6.1 Sol** | `gpt-6.1-sol` | Text & Reasoning | `$0.60` input / `$3.00` output per 1M tokens (`POST /v1/chat/completions`, `/v1/responses`) |
-| **Gemini 3.8 Flash** | `gemini-3.8-flash` | Text & Multimodal | `$0.225` input / `$1.125` output per 1M tokens |
-| **Nano Banana 3** | `gemini-nano-banana-3` | Image | `$0.01008` (`1K`) · `$0.01512` (`2K`) · `$0.0339` (`4K`) · `$0.10206` (`8K`) per image |
-| **Nano Banana 2** | `gemini-3.1-flash-image` | Image | `$0.0201` (`1K`) · `$0.0303` (`2K`) · `$0.0453` (`4K`) per image |
-| **Lancelot Video** | `lancelot-video` | Video + Native Audio | `$0.01` promo / `$0.02` post-promo per 10s 720p clip |
-| **ElevenLabs v4** | `eleven_v4` | Speech / TTS | `$0.03` per 1,000 characters |
+- **Trial:** 3 days for `$5`
+- **Beta seats:** up to 10 beta seats are available at a time. A beta seat keeps the beta price for as long as the subscription stays active; when a seat is cancelled, it can open for another subscriber.
+- **Billing:** card payments in USD via Stripe.
+- **Reset schedule:** hourly limits for images, voice, and text reset at the top of every hour (UTC). Video uses monthly credits that renew on your billing date and do not roll over. Speech also carries monthly (ElevenLabs) and daily (Gemini TTS) service caps.
 
----
+| Plan | Beta price | Regular price | Images / hr | Voice chars / hr | Text tokens / hr | Video credits / mo | ElevenLabs / mo | Gemini TTS / day | Parallel jobs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Creator** | `$39/mo` | `$79/mo` | `125` | `200,000` | `200,000` | `60` | `1,500,000` | `500,000` | `5` |
+| **Pro** | `$119/mo` | `$239/mo` | `500` | `500,000` | `500,000` | `150` | `3,500,000` | `1,000,000` | `15` |
+| **Business** | `$199/mo` | `$399/mo` | `1,000` | `1,000,000` | `2,000,000` | `600` | `7,000,000` | `2,000,000` | `25` |
 
-## Official Starter Repositories
-
-All starter repositories ship with zero-dependency Python 3.10+ stdlib offline verifiers (`0` network calls), zero hardcoded secrets, and MIT licenses (`Copyright (c) 2026 Arlee, LLC`).
-
-| Repository | Focus & Wire Contract | Highlighted Models | Primary Arlee Labs Docs |
-|---|---|---|---|
-| `arleelabs-openai-sdk-starter` | OpenAI SDK & HTTPS client setup (`GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/responses`, `GET /api/client/balance`, `Decimal` cost math, `429 Retry-After` backoff) | `gpt-6.1-sol`, `gemini-3.8-flash`, `claude-sonnet-5-5`, `eleven_v4` | [API Reference](https://arleelabs.com/docs/api-reference) · [OpenAI Pricing](https://arleelabs.com/compare/openai-api-pricing) |
-| `arleelabs-claude-code-starter` | Claude Code CLI setup (`ANTHROPIC_BASE_URL=https://api.arleelabs.com`, `.claude/settings.json` template, `POST /v1/messages`, trailing `/v1` guard) | `claude-sonnet-5-5`, `claude-opus-5-5` | [Claude Pricing](https://arleelabs.com/compare/claude-api-pricing) · [Model Catalog](https://arleelabs.com/models) |
-| `arleelabs-image-video-starter` | Image & async video generation payloads (`POST /v1/images/generations`, `POST /v1/videos/generations`, `--dry-run`, exact `Decimal` cost estimator) | `gemini-nano-banana-3`, `gemini-3.1-flash-image`, `lancelot-video` | [Nano Banana API](https://arleelabs.com/nano-banana-api) · [Nano Banana Pricing](https://arleelabs.com/compare/nano-banana-pricing) |
+Live plans and remaining beta seats are always published without authentication at `GET https://api.arleelabs.com/v1/plans`.
 
 ---
 
-## Documentation, Pricing & Machine-Readable Contracts
+## Included Models (17 Live)
 
-- **Website:** [arleelabs.com](https://arleelabs.com)
-- **Live Model Catalog (138 models):** [arleelabs.com/models](https://arleelabs.com/models)
-- **Pricing Comparisons Hub:** [arleelabs.com/compare](https://arleelabs.com/compare) ([OpenAI](https://arleelabs.com/compare/openai-api-pricing) · [Gemini](https://arleelabs.com/compare/gemini-api-pricing) · [Claude](https://arleelabs.com/compare/claude-api-pricing) · [Grok](https://arleelabs.com/compare/grok-api-pricing) · [ElevenLabs](https://arleelabs.com/compare/elevenlabs-api-pricing) · [Nano Banana](https://arleelabs.com/compare/nano-banana-pricing) · [GPT Image](https://arleelabs.com/compare/gpt-image-pricing) · [Grok Image](https://arleelabs.com/compare/grok-image-pricing))
-- **OpenRouter Comparison:** [arleelabs.com/openrouter-alternative](https://arleelabs.com/openrouter-alternative)
-- **Interactive API Reference:** [arleelabs.com/docs/api-reference](https://arleelabs.com/docs/api-reference)
-- **LLM Summary (`llms.txt`):** [arleelabs.com/llms.txt](https://arleelabs.com/llms.txt)
-- **Public OpenAPI Contract:** [arleelabs.com/api/public/openapi.json](https://arleelabs.com/api/public/openapi.json)
-- **FAQ & Contact:** [arleelabs.com/faq](https://arleelabs.com/faq) · [arleelabs.com/contact](https://arleelabs.com/contact) · `admin@arleelabs.com`
-- **Client Portal:** [app.arleelabs.com](https://app.arleelabs.com)
-- **Legal:** [Terms of Service](https://arleelabs.com/legal/terms) · [Privacy Policy](https://arleelabs.com/legal/privacy) · [Refund Policy](https://arleelabs.com/legal/refunds)
+| Kind | Model IDs |
+| --- | --- |
+| **Image (6)** | `nano-banana-3`, `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2-lite`, `chatgpt-image-2.6-fast`, `chatgpt-image-2.6-thinking` |
+| **Speech (3)** | `eleven_v4`, `eleven_v4_turbo`, `gemini-3.8-flash-tts` |
+| **Text (6)** | `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `gpt-6.1-terra`, `claude-sonnet-5-5`, `claude-haiku-5-5` |
+| **Video (2)** | `gemini-omni-1.2-flash`, `veo-3.1-lite` |
+
+*Speech-to-text (`/v1/audio/transcriptions` and MCP `transcribe_audio`) is wired in the API and activates once a transcription model is listed in `GET /v1/models`.*
+
+---
+
+## Three Ways In
+
+1. **Web Studio** — interactive workspace at `https://studio.arleelabs.com`
+2. **OpenAI-compatible HTTP API** — `https://api.arleelabs.com` (`Authorization: Bearer YOUR_KEY`, `Idempotency-Key` safe retries, `429` responses with `Retry-After` and `resets_at`)
+3. **Remote MCP Server** — `https://api.arleelabs.com/mcp` (Streamable HTTP + OAuth sign-in) for Claude Code, Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, OpenCode, OpenClaw, Hermes, n8n, and any MCP client:
+   ```bash
+   claude mcp add --transport http arlee https://api.arleelabs.com/mcp
+   ```
+   Then run `/mcp`, pick `arlee`, and sign in.
+
+---
+
+## Starter Repositories
+
+| Repository | Purpose |
+| --- | --- |
+| [`arleelabs-openai-sdk-starter`](https://github.com/arlee-labs/arleelabs-openai-sdk-starter) | Zero-dependency Python 3.10+ starter, OpenAI-compatible client verifier, `Idempotency-Key` / `429 Retry-After` handler, and hourly-quota planner. |
+| [`arleelabs-claude-code-starter`](https://github.com/arlee-labs/arleelabs-claude-code-starter) | Remote MCP setup & verifier for connecting Claude Code, Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, OpenCode, OpenClaw, Hermes, and n8n to Arlee Labs. |
+| [`arleelabs-image-video-starter`](https://github.com/arlee-labs/arleelabs-image-video-starter) | Zero-dependency Python 3.10+ media pipeline & hourly-quota batch planner for Nano Banana 3, Gemini Omni 1.2 Flash, Veo 3.1 Lite, and ElevenLabs v4. |
+
+---
+
+## Resources & Company
+
+- **Website:** https://arleelabs.com/
+- **Pricing:** https://arleelabs.com/pricing
+- **MCP Guide:** https://arleelabs.com/docs/mcp
+- **API Reference:** https://arleelabs.com/docs/api-reference
+- **Public OpenAPI 3.1:** https://arleelabs.com/api/public/openapi.json
+- **FAQ:** https://arleelabs.com/faq
+- **LLM Index:** https://arleelabs.com/llms.txt
+- **Contact:** https://arleelabs.com/contact — `admin@arleelabs.com`
+- **Legal:** [Terms](https://arleelabs.com/legal/terms) · [Privacy](https://arleelabs.com/legal/privacy) · [Refunds](https://arleelabs.com/legal/refunds)
+- **Operator:** Arlee, LLC, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA
