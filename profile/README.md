@@ -58,15 +58,28 @@ Live plans and remaining beta seats are always published without authentication 
 
 ---
 
+## Developer Guides
+
+All developer guides are published at [arleelabs.com/guides](https://arleelabs.com/guides):
+
+- **[Flat-Rate AI Image Generation API with Hourly Quotas](https://arleelabs.com/guides/flat-rate-ai-image-api)** — Hourly image quotas vs per-image pricing, break-even volumes, and OpenAI SDK retry code.
+- **[Remote MCP Server for Claude Code: Images, Video & Voice](https://arleelabs.com/guides/mcp-server-claude-code)** — Two-step Streamable HTTP + OAuth setup, all 8 MCP tools, and an end-to-end multimodal prompt workflow.
+- **[Nano Banana 3 API Hourly Quotas & Batch Generation](https://arleelabs.com/guides/nano-banana-3-hourly-quota)** — All 4 Nano Banana models plus ChatGPT Image 2.6, hourly wave scheduling, parallel caps, and curl/Python snippets.
+- **[Veo 3.1 Lite & ElevenLabs API on One Monthly Subscription](https://arleelabs.com/guides/veo-elevenlabs-subscription)** — Async video credits combined with hourly voice limits, ElevenLabs monthly caps, and Gemini TTS daily caps.
+
+---
+
 ## Resources & Company
 
 - **Website:** https://arleelabs.com/
 - **Pricing:** https://arleelabs.com/pricing
+- **Developer Guides:** https://arleelabs.com/guides
 - **MCP Guide:** https://arleelabs.com/docs/mcp
 - **API Reference:** https://arleelabs.com/docs/api-reference
 - **Public OpenAPI 3.1:** https://arleelabs.com/api/public/openapi.json
 - **FAQ:** https://arleelabs.com/faq
 - **LLM Index:** https://arleelabs.com/llms.txt
+- **G2 Reviews:** https://www.g2.com/products/arlee-labs/reviews
 - **Contact:** https://arleelabs.com/contact — `admin@arleelabs.com`
 - **Legal:** [Terms](https://arleelabs.com/legal/terms) · [Privacy](https://arleelabs.com/legal/privacy) · [Refunds](https://arleelabs.com/legal/refunds)
 - **Operator:** Arlee, LLC, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA
