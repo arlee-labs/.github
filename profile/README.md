@@ -6,6 +6,8 @@ Arlee Labs (`https://arleelabs.com`) is operated by **Arlee, LLC** (Wilmington, 
 
 ---
 
+[Explore the platform](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=quickstart)
+
 ## Plans & Limits
 
 - **Trial:** 3 days for `$5`
@@ -60,12 +62,12 @@ Live plans and remaining beta seats are always published without authentication 
 
 ## Developer Guides
 
-All developer guides are published at [arleelabs.com/guides](https://arleelabs.com/guides):
+All developer guides are published at [arleelabs.com/guides](https://arleelabs.com/guides?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide):
 
-- **[Flat-Rate AI Image Generation API with Hourly Quotas](https://arleelabs.com/guides/flat-rate-ai-image-api)** — Hourly image quotas vs per-image pricing, break-even volumes, and OpenAI SDK retry code.
-- **[Remote MCP Server for Claude Code: Images, Video & Voice](https://arleelabs.com/guides/mcp-server-claude-code)** — Two-step Streamable HTTP + OAuth setup, all 8 MCP tools, and an end-to-end multimodal prompt workflow.
-- **[Nano Banana 3 API Hourly Quotas & Batch Generation](https://arleelabs.com/guides/nano-banana-3-hourly-quota)** — All 4 Nano Banana models plus ChatGPT Image 2.6, hourly wave scheduling, parallel caps, and curl/Python snippets.
-- **[Veo 3.1 Lite & ElevenLabs API on One Monthly Subscription](https://arleelabs.com/guides/veo-elevenlabs-subscription)** — Async video credits combined with hourly voice limits, ElevenLabs monthly caps, and Gemini TTS daily caps.
+- **[Flat-Rate AI Image Generation API with Hourly Quotas](https://arleelabs.com/guides/flat-rate-ai-image-api?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide)** — Hourly image quotas vs per-image pricing, break-even volumes, and OpenAI SDK retry code.
+- **[Remote MCP Server for Claude Code: Images, Video & Voice](https://arleelabs.com/guides/mcp-server-claude-code?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide)** — Two-step Streamable HTTP + OAuth setup, all 8 MCP tools, and an end-to-end multimodal prompt workflow.
+- **[Nano Banana 3 API Hourly Quotas & Batch Generation](https://arleelabs.com/guides/nano-banana-3-hourly-quota?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide)** — All 4 Nano Banana models plus ChatGPT Image 2.6, hourly wave scheduling, parallel caps, and curl/Python snippets.
+- **[Veo 3.1 Lite & ElevenLabs API on One Monthly Subscription](https://arleelabs.com/guides/veo-elevenlabs-subscription?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide)** — Async video credits combined with hourly voice limits, ElevenLabs monthly caps, and Gemini TTS daily caps.
 
 ---
 
@@ -81,5 +83,5 @@ All developer guides are published at [arleelabs.com/guides](https://arleelabs.c
 - **LLM Index:** https://arleelabs.com/llms.txt
 - **G2 Reviews:** https://www.g2.com/products/arlee-labs/reviews
 - **Contact:** https://arleelabs.com/contact — `admin@arleelabs.com`
-- **Legal:** [Terms](https://arleelabs.com/legal/terms) · [Privacy](https://arleelabs.com/legal/privacy) · [Refunds](https://arleelabs.com/legal/refunds)
+- **Legal:** [Terms](https://arleelabs.com/legal/terms?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide) · [Privacy](https://arleelabs.com/legal/privacy?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide) · [Refunds](https://arleelabs.com/legal/refunds?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=guide)
 - **Operator:** Arlee, LLC, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA
