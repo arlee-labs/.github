@@ -1,6 +1,6 @@
 # Arlee Labs
 
-**One flat-price AI subscription with hourly quotas for images, video, voice, and text — in Web Studio, an OpenAI-compatible HTTP API, and remote MCP.**
+**One flat-rate AI subscription with hourly quotas for images, voice and text, plus monthly video credits. Use Web Studio, the OpenAI-compatible API or remote MCP.**
 
 Arlee Labs (`https://arleelabs.com`) is operated by **Arlee, LLC** (Wilmington, DE, USA). One subscription covers every model listed on the pricing page across the Web Studio, HTTP API (`https://api.arleelabs.com`), and remote MCP server (`https://api.arleelabs.com/mcp`), all sharing the same limits.
 
