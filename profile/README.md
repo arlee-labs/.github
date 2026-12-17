@@ -6,7 +6,7 @@ Arlee Labs (`https://arleelabs.com`) is operated by **Arlee, LLC** (Wilmington, 
 
 ---
 
-[Explore the platform](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=quickstart)
+[Explore the platform](https://arleelabs.com/?utm_source=github&utm_medium=readme&utm_campaign=org-profile&utm_content=quickstart)
 
 ## Plans & Limits
 
